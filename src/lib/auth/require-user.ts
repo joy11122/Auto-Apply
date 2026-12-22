@@ -1,7 +1,11 @@
-import { auth } from "@/auth";
+import { auth, isAuthConfigured } from "@/auth";
 import { redirect } from "next/navigation";
 
 export async function requireUser() {
+  if (!isAuthConfigured) {
+    redirect("/login");
+  }
+
   const session = await auth();
 
   if (!session?.user?.id) {
