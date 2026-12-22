@@ -6,10 +6,13 @@ const googleCredentialsAvailable = Boolean(
 );
 
 export const isGoogleAuthConfigured = googleCredentialsAvailable;
+export const isAuthConfigured = Boolean(
+  process.env.AUTH_SECRET && googleCredentialsAvailable,
+);
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   secret: process.env.AUTH_SECRET,
-  trustHost: process.env.NODE_ENV !== "production",
+  trustHost: true,
   providers: googleCredentialsAvailable
     ? [
         Google({
