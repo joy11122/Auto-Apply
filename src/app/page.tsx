@@ -29,9 +29,14 @@ export default function HomePage() {
           </span>
           <span className="text-lg">Auto-Apply<span className="text-indigo-300">.</span></span>
         </Link>
-        <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-400">
-          Built for job seekers in Bangladesh
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="hidden rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-400 sm:inline-flex">
+            Built for job seekers in Bangladesh
+          </span>
+          <Link href="/login" className="rounded-xl border border-white/10 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/[0.06]">
+            Sign in
+          </Link>
+        </div>
       </header>
 
       <section className="mx-auto grid min-h-[70vh] w-full max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
