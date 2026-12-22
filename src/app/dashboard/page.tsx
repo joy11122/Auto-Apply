@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/auth/require-user";
 import { SignOutButton } from "./sign-out-button";
 
 const items = [
-  { icon: FileText, label: "CV & profile", detail: "Add your resume and career information", status: "Coming next" },
+  { icon: FileText, label: "CV & profile", detail: "Add your resume and career information", status: "Open" },
   { icon: Search, label: "Job discovery", detail: "Find opportunities based on your keywords", status: "Coming next" },
   { icon: BriefcaseBusiness, label: "Applications", detail: "Track verified application activity", status: "Coming next" },
   { icon: Settings2, label: "Preferences", detail: "Set location, salary and role preferences", status: "Coming next" },
@@ -41,7 +41,7 @@ export default async function DashboardPage() {
                 <span className="flex size-11 items-center justify-center rounded-xl bg-indigo-300/10 text-indigo-200"><Icon size={20} /></span>
                 <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-slate-400">{status}</span>
               </div>
-              <h2 className="mt-5 font-semibold">{label}</h2>
+              <h2 className="mt-5 font-semibold">{label === "CV & profile" ? <Link href="/profile" className="transition hover:text-indigo-200">CV & profile →</Link> : label}</h2>
               <p className="mt-2 text-sm leading-6 text-slate-400">{detail}</p>
             </section>
           ))}
