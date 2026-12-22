@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { auth, isGoogleAuthConfigured } from "@/auth";
+import { auth, isAuthConfigured } from "@/auth";
 import { GoogleSignInButton } from "./google-sign-in-button";
 
 export default async function LoginPage() {
-  const session = await auth();
-  if (session?.user?.id) redirect("/dashboard");
+  if (isAuthConfigured) {
+    const session = await auth();
+    if (session?.user?.id) redirect("/dashboard");
+  }
 
   return (
     <main className="flex min-h-screen items-center justify-center px-5 py-12">
@@ -15,7 +17,7 @@ export default async function LoginPage() {
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Sign in to your workspace</h1>
         <p className="mt-3 text-sm leading-6 text-slate-400">Use your Google account to keep your CV, preferences and job applications private to you.</p>
         <div className="mt-8">
-          {isGoogleAuthConfigured ? (
+          {isAuthConfigured ? (
             <GoogleSignInButton />
           ) : (
             <div role="status" className="rounded-xl border border-amber-300/20 bg-amber-300/[0.06] p-4 text-sm leading-6 text-amber-100">
