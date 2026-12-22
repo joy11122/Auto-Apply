@@ -35,3 +35,15 @@ Auth.js uses a signed, HTTP-only session cookie. The authenticated Google accoun
 Job discovery and application submission are separate capabilities. Applications must only be submitted through authorized APIs or workflows permitted by each platform. CAPTCHA, access controls, and platform restrictions must never be bypassed. The app must record a submission as successful only after verifiable confirmation.
 
 Never commit real credentials, CVs, or personal applicant data.
+## Profile and private CV storage
+
+The authenticated `/profile` workspace stores career details in MongoDB with a server-derived `userId`. CV uploads use short-lived presigned PUT URLs to a private S3-compatible bucket; CV bytes are never written to the public Next.js filesystem.
+
+Configure these server-only environment variables before enabling uploads:
+
+- `STORAGE_ENDPOINT`: S3-compatible endpoint (for example, your private object-storage endpoint).
+- `STORAGE_REGION`: provider region (use the provider's documented value).
+- `STORAGE_BUCKET`: private bucket name.
+- `STORAGE_ACCESS_KEY` and `STORAGE_SECRET_KEY`: restricted credentials for that bucket.
+
+Configure bucket CORS to allow PUT requests from your exact application origin and the `Content-Type` header. Keep the bucket private and do not enable public object access. Uploads are limited to PDF/DOCX and 5 MB. The app only records an upload after the object is confirmed in storage. Configure object lifecycle/deletion policies before production launch.
